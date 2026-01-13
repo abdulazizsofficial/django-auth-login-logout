@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block body %}
+<!DOCTYPE html>
+<html>
+<head>
+<style>
+table {
+  font-family: Arial, Helvetica, sans-serif;
+  border-collapse: collapse;
+  width: 100%;
+}
+
+td, th {
+  border: 1px solid #ddd;
+  padding: 8px;
+}
+
+tr:nth-child(even){background-color: #f2f2f2;}
+
+tr:hover {background-color: #ddd;}
+
+th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  text-align: left;
+  background-color: #04AA6D;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>Product List</h1>
+
+<table>
+  <tr>
+    <th>Name</th>
+    <th>Price</th>
+    <th>Product Image</th>
+    <th>Production Date</th>
+    <th>Created At</th>
+    <th>Total Amount</th>
+    <th>EDIT</th>
+   
+  </tr>
+  {% for p in pdata1 %}
+  <tr>
+    <td>{{p.name}}</td>
+    <td>{{p.price}}</td>
+    <td>
+        {% if p.product_image %}
+        <img src="{{p.product_image.url}}"  width="100" alt="">
+        {% else %}
+        <img src="/default/default.jpg"  width="100" alt="">
+        {% endif %}
+    </td>
+    <td>{{p.production_date}}</td>
+    <td>{{p.created_at}}</td>
+    <td>{{p.total_amount}}</td>
+    <td>
+        <a href="{% url 'ProductEdit' p.id %}">Edit</a>
+    </td>
+  </tr>
+  {% endfor %}
+</table>
+
+</body>
+</html>
+
+
+{% endblock body %}
